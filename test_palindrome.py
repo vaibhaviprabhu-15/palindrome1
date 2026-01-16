@@ -1,15 +1,16 @@
-from palindrome import is_palindrome
+from palindrome import palindrome
 
-# Test Case 1: Simple palindrome word
-def test_palindrome_word():
-    assert is_palindrome("madam") == True
+def test_palindrome_true_1(capsys):
+    palindrome("madam")
+    captured = capsys.readouterr()
+    assert captured.out.strip() == "Palindrome"
 
+def test_palindrome_false(capsys):
+    palindrome("hello")
+    captured = capsys.readouterr()
+    assert captured.out.strip() == "Not Palindrome"
 
-# Test Case 2: Not a palindrome
-def test_not_palindrome():
-    assert is_palindrome("hello") == False
-
-
-# Test Case 3: Single character (always palindrome)
-def test_single_character():
-    assert is_palindrome("a") == True
+def test_palindrome_true_2(capsys):
+    palindrome("racecar")
+    captured = capsys.readouterr()
+    assert captured.out.strip() == "Palindrome"
